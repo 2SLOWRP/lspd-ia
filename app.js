@@ -192,7 +192,7 @@ $("#loginForm").addEventListener("submit", async (e) => {
     state.sessionToken = res.token;
     state.staff = res.staff;
     localStorage.setItem("ia_session", res.token);
-    try { history.replaceState(null, document.title, location.pathname); } catch (e) {}
+    try { history.replaceState(null, document.title, location.pathname + location.hash); } catch (e) {}
     showAdminPanel();
     toast("مرحبًا " + res.staff.name, "success");
   } catch (err) {
@@ -231,7 +231,7 @@ $("#logoutBtn").addEventListener("click", async () => {
   state.sessionToken = null;
   state.staff = null;
   localStorage.removeItem("ia_session");
-  try { history.replaceState(null, document.title, location.pathname); } catch (e) {}
+  try { history.replaceState(null, document.title, location.pathname + location.hash); } catch (e) {}
   $("#adminPanel").classList.add("hidden");
   $("#adminLogin").classList.remove("hidden");
   toast("تم الخروج", "info");
