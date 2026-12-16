@@ -421,7 +421,7 @@ $("#staffForm").addEventListener("submit", async (e) => {
 // ===================== Init =====================
 (async function init() {
   // Remove any credentials/query params left in the address bar.
-  try { if (location.search || location.hash) history.replaceState(null, document.title, location.pathname); } catch (e) {}
+  try { if (location.search) history.replaceState(null, document.title, location.pathname + location.hash); } catch (e) {}
   if (!client) {
     toast("تعذر الاتصال بالخادم", "error");
     return;
