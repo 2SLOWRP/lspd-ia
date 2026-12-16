@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الشؤون الداخلية — نظام الشكاوى والمراسلات</title>
+<meta name="description" content="نظام الشؤون الداخلية لرفع الشكاوى والرسائل والأدلة.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="badge">IA</span>
+    <div>
+      <h1>الشؤون الداخلية</h1>
+      <p class="sub">نظام الشكاوى والمراسلات</p>
+    </div>
+  </div>
+  <nav class="nav">
+    <button class="nav-btn active" data-view="public">الصفحة العامة</button>
+    <button class="nav-btn" data-view="track">تتبع شكوى</button>
+    <button class="nav-btn" data-view="admin">لوحة التحكم</button>
+  </nav>
+</header>
+
+<main class="container">
+  <!-- Public submit -->
+  <section id="view-public" class="view active">
+    <div class="card">
+      <h2>رفع شكوى / رسالة</h2>
+      <p class="muted">املأ النموذج أدناه. سيتم إعطاؤك رمز تتبع للاطلاع على حالة شكواك.</p>
+      <form id="complaintForm">
+        <label>عنوان الشكوى <span class="req">*</span>
+          <input type="text" id="cTitle" required maxlength="120" placeholder="عنوان مختصر">
+        </label>
+        <label>الوصف / التفاصيل <span class="req">*</span>
+          <textarea id="cDesc" required rows="5" placeholder="اشرح المشكلة بالتفصيل"></textarea>
+        </label>
+        <div class="row">
+          <label>التصنيف
+            <select id="cCategory">
+              <option value="complaint">شكوى</option>
+              <option value="message">رسالة</option>
+              <option value="report">تقرير</option>
+              <option value="suggestion">اقتراح</option>
+            </select>
+          </label>
+          <label>الأولوية
+            <select id="cPriority">
+              <option value="normal">عادية</option>
+              <option value="low">منخفضة</option>
+              <option value="high">عالية</option>
+              <option value="urgent">عاجلة</option>
+            </select>
+          </label>
+        </div>
+        <label class="checkbox">
+          <input type="checkbox" id="cAnon"> إرسال بشكل مجهول
+        </label>
+        <div id="submitterFields">
+          <div class="row">
+            <label>الاسم
+              <input type="text" id="cName" placeholder="اسمك (اختياري)">
+            </label>
+            <label>وسيلة التواصل
+              <input type="text" id="cContact" placeholder="بريد / رقم (اختياري)">
+            </label>
+          </div>
+        </div>
+        <label>المرفقات (صور / فيديو / أدلة)
+          <input type="file" id="cFiles" multiple accept="image/*,video/*,.pdf,.doc,.docx">
+        </label>
+        <div id="fileList" class="file-list"></div>
+        <button type="submit" class="btn primary" id="submitBtn">إرسال الشكوى</button>
+      </form>
+      <div id="submitResult" class="result hidden"></div>
+    </div>
+  </section>
+
+  <!-- Track -->
+  <section id="view-track" class="view">
+    <div class="card">
+      <h2>تتبع شكوى</h2>
+      <form id="trackForm" class="inline">
+        <input type="text" id="trackToken" placeholder="أدخل رمز التتبع" required>
+        <button type="submit" class="btn primary">بحث</button>
+      </form>
+      <div id="trackResult"></div>
+    </div>
+  </section>
+
+  <!-- Admin -->
+  <section id="view-admin" class="view">
+    <div id="adminLogin" class="card">
+      <h2>تسجيل دخول — الشؤون الداخلية</h2>
+      <form id="loginForm">
+        <label>البريد الإلكتروني
+          <input type="email" id="loginEmail" required>
+        </label>
+        <label>كلمة المرور
+          <input type="password" id="loginPass" required>
+        </label>
+        <button type="submit" class="btn primary">دخول</button>
+      </form>
+      <p class="muted small" id="setupHint">إذا كانت هذه أول مرة، سيتم إنشاء حساب مشرف تلقائيًا.</p>
+    </div>
+
+    <div id="adminPanel" class="hidden">
+      <div class="admin-header">
+        <div>
+          <span id="adminName"></span>
+          <span class="muted small" id="adminRole"></span>
+        </div>
+        <div class="admin-actions">
+          <button class="btn" id="refreshBtn">تحديث</button>
+          <button class="btn" id="newStaffBtn">إضافة عضو</button>
+          <button class="btn danger" id="logoutBtn">خروج</button>
+        </div>
+      </div>
+
+      <div class="filters">
+        <select id="filterStatus">
+          <option value="">جميع الحالات</option>
+          <option value="pending">معلقة</option>
+          <option value="in_review">قيد المراجعة</option>
+          <option value="resolved">تم الحل</option>
+          <option value="closed">مغلقة</option>
+        </select>
+        <input type="text" id="filterSearch" placeholder="بحث في العناوين...">
+      </div>
+
+      <div id="complaintsList" class="list"></div>
+
+      <div id="complaintDetail" class="card hidden"></div>
+
+      <div id="staffPanel" class="card hidden">
+        <h3>إدارة الأعضاء</h3>
+        <form id="staffForm" class="stack">
+          <input type="text" id="sName" placeholder="الاسم" required>
+          <input type="email" id="sEmail" placeholder="البريد" required>
+          <input type="password" id="sPass" placeholder="كلمة المرور" required>
+          <select id="sRole">
+            <option value="member">عضو</option>
+            <option value="admin">مشرف</option>
+          </select>
+          <button type="submit" class="btn primary">إضافة</button>
+        </form>
+        <div id="staffList" class="list compact"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/convex@1.51.2/dist/browser.bundle.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
