@@ -192,6 +192,7 @@ $("#loginForm").addEventListener("submit", async (e) => {
     state.sessionToken = res.token;
     state.staff = res.staff;
     localStorage.setItem("ia_session", res.token);
+    try { history.replaceState(null, document.title, location.pathname); } catch (e) {}
     showAdminPanel();
     toast("مرحبًا " + res.staff.name, "success");
   } catch (err) {
@@ -230,6 +231,7 @@ $("#logoutBtn").addEventListener("click", async () => {
   state.sessionToken = null;
   state.staff = null;
   localStorage.removeItem("ia_session");
+  try { history.replaceState(null, document.title, location.pathname); } catch (e) {}
   $("#adminPanel").classList.add("hidden");
   $("#adminLogin").classList.remove("hidden");
   toast("تم الخروج", "info");
@@ -311,17 +313,17 @@ function renderComplaintDetail(c, isSubmitter) {
           <option value="closed" ${c.status==="closed"?"selected":""}>مغلقة</option>
         </select>
         <button class="btn" id="saveStatusBtn">حفظ الحالة</button>
-        <button class="btn" id="deleteComplaintBtn">حذف</button>
+        <button class="btn danger" id="deleteComplaintBtn">حذف</button>
       </div>`;
   }
 
   const replyForm = isSubmitter
-    ? `<form id="replySubmitterForm" class="reply-form">
+    ? `<form id="replySubmitterForm" class="reply-form" method="post" onsubmit="return false;">
         <textarea id="replySubmitterContent" rows="3" placeholder="أضف ردًا..."></textarea>
         <input type="file" id="replySubmitterFiles" multiple>
         <button type="submit" class="btn primary">إرسال رد</button>
       </form>`
-    : `<form id="replyStaffForm" class="reply-form">
+    : `<form id="replyStaffForm" class="reply-form" method="post" onsubmit="return false;">
         <textarea id="replyStaffContent" rows="3" placeholder="أضف ردًا..."></textarea>
         <input type="file" id="replyStaffFiles" multiple>
         <button type="submit" class="btn primary">إرسال رد</button>
@@ -418,6 +420,8 @@ $("#staffForm").addEventListener("submit", async (e) => {
 
 // ===================== Init =====================
 (async function init() {
+  // Remove any credentials/query params left in the address bar.
+  try { if (location.search || location.hash) history.replaceState(null, document.title, location.pathname); } catch (e) {}
   if (!client) {
     toast("تعذر الاتصال بالخادم", "error");
     return;
