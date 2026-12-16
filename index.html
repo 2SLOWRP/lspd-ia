@@ -29,7 +29,7 @@
     <div class="card">
       <h2>رفع شكوى / رسالة</h2>
       <p class="muted">املأ النموذج أدناه. سيتم إعطاؤك رمز تتبع للاطلاع على حالة شكواك.</p>
-      <form id="complaintForm">
+      <form id="complaintForm" method="post" onsubmit="return false;">
         <label>عنوان الشكوى <span class="req">*</span>
           <input type="text" id="cTitle" required maxlength="120" placeholder="عنوان مختصر">
         </label>
@@ -81,7 +81,7 @@
   <section id="view-track" class="view">
     <div class="card">
       <h2>تتبع شكوى</h2>
-      <form id="trackForm" class="inline">
+      <form id="trackForm" class="inline" method="post" onsubmit="return false;">
         <input type="text" id="trackToken" placeholder="أدخل رمز التتبع" required>
         <button type="submit" class="btn primary">بحث</button>
       </form>
@@ -93,7 +93,7 @@
   <section id="view-admin" class="view">
     <div id="adminLogin" class="card">
       <h2>تسجيل دخول — الشؤون الداخلية</h2>
-      <form id="loginForm">
+      <form id="loginForm" method="post" onsubmit="return false;">
         <label>البريد الإلكتروني
           <input type="email" id="loginEmail" required>
         </label>
@@ -135,7 +135,7 @@
 
       <div id="staffPanel" class="card hidden">
         <h3>إدارة الأعضاء</h3>
-        <form id="staffForm" class="stack">
+        <form id="staffForm" class="stack" method="post" onsubmit="return false;">
           <input type="text" id="sName" placeholder="الاسم" required>
           <input type="email" id="sEmail" placeholder="البريد" required>
           <input type="password" id="sPass" placeholder="كلمة المرور" required>
